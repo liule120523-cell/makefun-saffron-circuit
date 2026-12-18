@@ -15,8 +15,8 @@ named rivals from Mira of the Mint Scales to the Saffron Regent.
   braces), so Block, healing and pierce are real decisions.
 - **Four suits, four jobs** — Saffron applies Burn, Mint heals and shields,
   Pepper pierces Block, Salt draws cards and refunds Energy.
-- **Flush Bonuses** — play three cards of one suit in a turn to trigger that
-  suit's bonus; the ledger tracks your progress.
+- **Flush Bonuses** — every third card of one suit in a turn triggers that
+  suit's bonus again; the ledger tracks your progress.
 - **Gambits** — wager 6 coins before a stall clears to double the payout.
 - **Drafting** — after each stall, draft one of three cards into a growing deck
   of 24 named cards, then face a harder rival.
