@@ -80,7 +80,9 @@ function playCard(i) {
   if (card.block) state.playerBlock += card.block;
   state.playedSuits.push(card.suit);
   const sameSuit = state.playedSuits.filter((s) => s === card.suit).length;
-  if (sameSuit === 3) flushBonus(card.suit);
+  // Every third card of a suit in one turn re-triggers its Flush Bonus,
+  // so a long same-suit chain keeps paying instead of stopping at three.
+  if (sameSuit % 3 === 0) flushBonus(card.suit);
   if (state.rivalHp <= 0) return winStall();
   render();
 }
