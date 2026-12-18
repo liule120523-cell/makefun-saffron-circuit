@@ -1,0 +1,82 @@
+:root{--ink:#2b1a12;--paper:#fdf3df;--panel:#fff8ea;--line:#e3c491;--accent:#c96a1e}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,"Times New Roman",serif;color:var(--ink);
+ background:radial-gradient(1200px 600px at 50% -10%,#ffe9bd,#f3d9a4 55%,#e8c284);min-height:100vh}
+.table{max-width:1280px;margin:0 auto;padding:22px 26px 30px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.eyebrow{letter-spacing:.22em;font-size:11px;margin:0;color:#8a5a24;font-family:Verdana,sans-serif}
+h1{margin:2px 0;font-size:52px;letter-spacing:.04em}
+h1 span{color:var(--accent)}
+.purse{display:flex;gap:14px;align-items:center;background:var(--panel);border:2px solid var(--line);
+ border-radius:16px;padding:10px 16px;box-shadow:0 6px 18px rgba(120,70,10,.18)}
+.purse small{display:block;font-size:10px;letter-spacing:.2em;color:#8a5a24;font-family:Verdana,sans-serif}
+.purse strong{font-size:24px}
+button{font-family:Verdana,sans-serif;cursor:pointer;border:2px solid #a85b16;background:#e88b2d;color:#fff;
+ border-radius:12px;padding:10px 16px;font-weight:700}
+button:hover{background:#d67a1e}
+.campaign{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0;font-family:Verdana,sans-serif;font-size:12px}
+.campaign span{background:rgba(255,248,234,.75);border:1.5px solid var(--line);border-radius:999px;padding:6px 12px}
+.campaign span.now{background:#2b1a12;color:#ffe9bd;border-color:#2b1a12;font-weight:700}
+.campaign span.done{background:#3fae7a;color:#fff;border-color:#3fae7a}
+.arena{display:grid;grid-template-columns:1.5fr .9fr;gap:16px}
+.fighter{display:flex;gap:18px;background:var(--panel);border:2px solid var(--line);border-radius:20px;
+ padding:18px;box-shadow:0 8px 22px rgba(120,70,10,.16);align-items:center}
+.fighter.player{grid-column:1/2}
+.portrait{font-size:74px;width:110px;height:110px;display:grid;place-items:center;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#fff,#f0cf95);border:3px solid var(--accent);flex:none}
+.portrait.you{color:#3fae7a;border-color:#3fae7a}
+.fighter-body{flex:1}
+.stall{margin:0;font-size:11px;letter-spacing:.18em;color:#8a5a24;font-family:Verdana,sans-serif}
+.fighter h2{margin:3px 0;font-size:30px}
+.trait{margin:0 0 10px;font-style:italic;color:#6d4a26}
+.bar{position:relative;height:24px;background:#eadfc8;border-radius:999px;overflow:hidden;border:1.5px solid var(--line)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#d6503c,#e88b2d);transition:width .35s}
+.player-bar i{background:linear-gradient(90deg,#3fae7a,#7fc46a)}
+.bar span{position:absolute;inset:0;display:grid;place-items:center;font-family:Verdana,sans-serif;font-weight:700;font-size:13px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;font-family:Verdana,sans-serif;font-size:12.5px}
+.chips span{background:#fdf3df;border:1.5px solid var(--line);border-radius:999px;padding:5px 11px}
+.chips .intent{background:#fbe3d9;border-color:#d6503c;font-weight:700}
+.chips .energy{background:#fff3cf;border-color:#e8a13a;font-weight:700}
+.ledger{grid-row:1/3;grid-column:2/3;background:#2b1a12;color:#ffe9bd;border-radius:20px;padding:18px;
+ box-shadow:0 8px 22px rgba(60,30,0,.35)}
+.ledger h3{margin:0 0 8px;letter-spacing:.2em;font-size:13px;font-family:Verdana,sans-serif;color:#e8a13a}
+.ledger p{margin:0 0 10px;line-height:1.45}
+.combo{display:flex;gap:8px;margin-bottom:14px}
+.combo i{width:34px;height:12px;border-radius:999px;background:#57402c}
+.combo i.on{box-shadow:0 0 10px rgba(255,220,150,.8)}
+.ledger ul{margin:0;padding-left:18px;line-height:1.55;font-size:14.5px}
+.hand{display:flex;gap:14px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.card{position:relative;width:196px;min-height:258px;text-align:left;color:var(--ink);
+ background:linear-gradient(180deg,#fffdf6,#fdf0d2);border:3px solid var(--suit);border-radius:18px;
+ padding:16px 14px 12px;display:flex;flex-direction:column;gap:5px;
+ box-shadow:0 10px 20px rgba(120,70,10,.22);transition:transform .15s}
+.card:hover{transform:translateY(-8px) rotate(-.6deg)}
+.card.unaffordable{opacity:.55;filter:grayscale(.35)}
+.card .cost{position:absolute;top:-13px;left:-13px;width:36px;height:36px;border-radius:50%;
+ background:var(--suit);color:#fff;display:grid;place-items:center;font-size:18px;border:2.5px solid #fff}
+.card .glyph{position:absolute;top:10px;right:14px;font-size:22px;color:var(--suit)}
+.card .icon{font-size:44px;text-align:center;margin-top:8px}
+.card strong{font-size:19px;line-height:1.15;text-align:center;font-family:Georgia,serif}
+.card .suitname{text-align:center;font-size:9.5px;letter-spacing:.08em;color:#8a5a24;line-height:1.4}
+.card p{margin:2px 0 0;text-align:center;font-family:Georgia,serif;font-weight:400;font-size:14.5px;line-height:1.4}
+.hint{text-align:center;color:#6d4a26;font-style:italic;margin-top:16px}
+.modal{position:fixed;inset:0;background:rgba(43,26,18,.62);display:grid;place-items:center;z-index:5}
+.modal.hidden,.hidden{display:none!important}
+.modal-card{background:var(--panel);border:3px solid var(--accent);border-radius:22px;padding:26px 30px;
+ max-width:760px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.modal-card h2{margin:6px 0;font-size:34px}
+.draft{display:flex;gap:14px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.rival-hand{display:flex;gap:6px;margin:8px 0 2px}
+.rival-hand i{width:34px;height:48px;border-radius:7px;border:2px solid #a85b16;
+ background:repeating-linear-gradient(45deg,#c96a1e 0 6px,#e88b2d 6px 12px);
+ box-shadow:inset 0 0 0 3px #fdf3df}
+.title-card{max-width:680px}
+.title-card h2{font-size:54px}
+.title-card h2 span{color:var(--accent)}
+.title-card p{line-height:1.55;font-size:16.5px}
+.suit-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0 20px;
+ font-family:Verdana,sans-serif;font-size:12.5px;font-weight:700}
+.suit-row span{border:2px solid var(--suit);color:var(--ink);border-radius:999px;padding:7px 13px;background:#fffdf6}
+.title-card .keys{color:#8a5a24;font-size:13px;font-style:italic}
+@media(max-width:900px){.arena{grid-template-columns:1fr}.ledger{grid-row:auto;grid-column:auto}
+ .fighter.player{grid-column:auto}h1{font-size:36px}.portrait{width:76px;height:76px;font-size:50px}}
