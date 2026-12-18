@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saffron Circuit — a spice-market card duel</title>
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<main class="table">
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">A SPICE-MARKET CARD DUEL · FIVE STALLS TO CLEAR</p>
+      <h1>SAFFRON <span>CIRCUIT</span></h1>
+    </div>
+    <div class="purse" aria-label="coins and wager">
+      <div><small>COINS</small><strong id="coins">18</strong></div>
+      <div><small>GAMBIT</small><strong id="gambit">×2</strong></div>
+      <button id="wagerBtn" type="button">Wager 6</button>
+    </div>
+  </header>
+
+  <section class="campaign" id="campaign" aria-label="campaign progress"></section>
+
+  <section class="arena">
+    <article class="fighter rival">
+      <div class="portrait" id="rivalPortrait" aria-hidden="true">♟</div>
+      <div class="fighter-body">
+        <p class="stall" id="rivalStall">STALL 1 · CARDAMOM ROW</p>
+        <h2 id="rivalName">Mira of the Mint Scales</h2>
+        <p class="trait" id="rivalTrait">Taxes your first card each turn.</p>
+        <div class="bar"><i id="rivalHpBar"></i><span id="rivalHp">34 / 34</span></div>
+        <div class="rival-hand" id="rivalHand" aria-label="opponent hand"></div>
+        <div class="chips">
+          <span class="intent" id="intent">⚔ Intent: strikes for 8</span>
+          <span id="rivalBlock">🛡 Block 0</span>
+          <span id="rivalStatus">No status</span>
+        </div>
+      </div>
+    </article>
+
+    <aside class="ledger">
+      <h3>MARKET LEDGER</h3>
+      <p id="comboText">Play 3 cards of one suit in a turn for a <b>Flush Bonus</b>.</p>
+      <div class="combo" id="comboPips"><i></i><i></i><i></i></div>
+      <ul id="log"></ul>
+    </aside>
+
+    <article class="fighter player">
+      <div class="portrait you" aria-hidden="true">✦</div>
+      <div class="fighter-body">
+        <p class="stall">YOUR STALL · THE NINTH AWNING</p>
+        <h2>The Saffron Broker</h2>
+        <div class="bar player-bar"><i id="playerHpBar"></i><span id="playerHp">42 / 42</span></div>
+        <div class="chips">
+          <span class="energy" id="energy">●●● Energy 3</span>
+          <span id="playerBlock">🛡 Block 0</span>
+          <span id="deckCount">Deck 17</span>
+          <span id="discardCount">Discard 0</span>
+        </div>
+      </div>
+      <button id="endTurn" type="button">End turn →</button>
+    </article>
+  </section>
+
+  <section class="hand" id="hand" aria-label="your hand"></section>
+  <p class="hint">Click a card to play it. Same-suit triples trigger a Flush Bonus; a winning Gambit doubles its payout. Clear all five stalls.</p>
+</main>
+
+<div class="modal hidden" id="titleScreen" role="dialog" aria-modal="true">
+  <div class="modal-card title-card">
+    <p class="eyebrow">A SPICE-MARKET CARD DUEL</p>
+    <h2>SAFFRON <span>CIRCUIT</span></h2>
+    <p>Five market stalls, four suits, one purse. Read each rival's intent,
+       bank Block before the strike lands, and play three cards of one suit
+       in a turn to trigger its Flush Bonus. Wager coins on a Gambit, draft a
+       new card after every stall, and dethrone the Saffron Regent.</p>
+    <div class="suit-row">
+      <span style="--suit:#e8a13a">❀ Saffron · Burn</span>
+      <span style="--suit:#3fae7a">❧ Mint · Heal &amp; Block</span>
+      <span style="--suit:#d6503c">♨ Pepper · Pierce</span>
+      <span style="--suit:#7d9fc4">✦ Salt · Draw &amp; Energy</span>
+    </div>
+    <button id="startBtn" type="button">Open your stall →</button>
+    <p class="keys">Mouse: click cards · Keys 1–8: play card · Enter: end turn</p>
+  </div>
+</div>
+
+<div class="modal hidden" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <p class="eyebrow" id="modalEyebrow">STALL CLEARED</p>
+    <h2 id="modalTitle">Choose one card for your deck</h2>
+    <p id="modalText"></p>
+    <div class="draft" id="draft"></div>
+    <button id="modalBtn" class="hidden" type="button">Play again</button>
+  </div>
+</div>
+<script src="src/cards.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
